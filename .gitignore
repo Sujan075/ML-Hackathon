@@ -1,0 +1,17 @@
+# Raw datasets - download separately
+datasets/PAMAP2/PAMAP2_Dataset/
+datasets/PAMAP2/*.zip
+
+# Python environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Mac files
+.DS_Store
