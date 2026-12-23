@@ -1,0 +1,5 @@
+original_cluster,alternative_cluster_matched_by_composition,composition_cosine_similarity,original_windows,alternative_windows
+0,0,0.9999898003709903,269,270
+1,1,0.9999011909155533,2649,2674
+2,2,0.9998612139979488,2369,2347
+3,3,0.9990192746514702,362,358

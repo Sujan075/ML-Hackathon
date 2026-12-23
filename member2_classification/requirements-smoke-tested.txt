@@ -1,0 +1,9 @@
+# Smoke-tested with Python 3.13.5 (system interpreter).
+# The artifact records scikit-learn 1.9.1; this tested scikit-learn 1.8.0
+# runtime emits InconsistentVersionWarning. It is not a claim of matching
+# serialization versions or a production compatibility guarantee.
+scikit-learn==1.8.0
+joblib==1.5.3
+numpy==2.3.5
+scipy==1.16.3
+pandas==2.3.3
