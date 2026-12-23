@@ -1,0 +1,11 @@
+# Member 1 integration runtime (versions known to have loaded the saved artifact)
+# Python 3.13.5
+scikit-learn==1.10.0
+joblib==1.6.0
+# Data and notebook dependencies; record exact resolved versions with `pip freeze`
+numpy
+pandas
+matplotlib
+scipy
+jupyter
+ipykernel
