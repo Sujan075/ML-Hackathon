@@ -1,270 +1,71 @@
-Member 3: Activity Profile Clustering.
+# Member 3 – Activity Profile Clustering
 
-\# Member 3 – Activity Profile Clustering
+## Objective and data
 
+This component groups PAMAP2 Protocol activity windows by sensor measurements. Activity labels are retained only to summarize clusters after fitting; they are not model inputs. PAMAP2 participants are not necessarily elderly, so these profiles are exploratory and not clinical findings.
 
+## Primary final experiment
 
-\## 1. Objective
+The primary experiment contains **5,649 five-second windows** from participants 101–109. Windows are formed within continuous activity segments and do not cross activity changes. Each window starts with 102 statistical features: mean and standard deviation for each of 51 sensor channels.
 
+The notebook then adds **12 acceleration-magnitude features**. For each of the three sensor locations (hand, chest, ankle), it computes the Euclidean magnitude from the three axes for each of two accelerometer ranges (16g and 6g), then calculates the magnitude mean and standard deviation per range. This gives four engineered features per location and 12 total. The final feature count is **102 + 12 = 114**.
 
+The 114 features are standardized, reduced with PCA to five components, then clustered using K-Means (`K=4`, `random_state=42`, `n_init=10`). The five components retain **53.58%** of the feature variance. The **0.3919 silhouette** is an internal score computed on this full fitted dataset in five-dimensional PCA space; it is not a held-out score or predictive accuracy.
 
-The objective is to identify groups of similar physical activity patterns using unsupervised machine learning on the PAMAP2 Physical Activity Monitoring dataset.
+### Final cluster interpretation
 
+These interpretations summarize the composition in the primary final CSV outputs. Cluster numbers are arbitrary identifiers.
 
+- **Cluster 0:** High-intensity activities, primarily running and rope jumping.
+- **Cluster 1:** Mixed, transient, stationary and household activities.
+- **Cluster 2:** Dynamic daily activities, including walking, cycling, Nordic walking and stair activities.
+- **Cluster 3:** Predominantly lying/resting.
 
-K-Means clustering is used to group sensor-based activity windows without using activity labels during model training.
+## Additional experiments
 
+- **Independent-window experiment:** 5,741 fixed, non-overlapping five-second windows, formed within each participant without using activity changes as boundaries. It uses the same 102 original statistics and 12 magnitude features, followed by standardization, five-component PCA and K-Means with K=4. Its **0.3912 silhouette** is also an internal score on the fitted dataset, not predictive validation. Windows can contain multiple activities; the majority activity is kept only for interpretation. The count differs from the primary experiment because their window boundaries differ.
+- **Five-seed stability experiment:** K-Means was refit on the primary five-component PCA data with seeds 0, 21, 42, 60 and 100. Internal silhouette values were 0.391887, 0.391887, 0.391887, 0.391920 and 0.391920 (mean 0.391900; standard deviation 0.000018). This measures sensitivity to initialization on the same data, not generalization to new participants.
+- **Leave-One-Participant-Out (LOPO):** In each of nine folds, the scaler, five-component PCA and K-Means are fit on eight participants; the remaining participant is transformed and assigned to clusters. The notebook calculates each represented held-out cluster's purity as its largest activity-composition percentage, then averages those cluster-level values across all held-out participants. The reported mean is **60.94%**. It is a descriptive cluster-composition measure, not classification accuracy; cluster IDs across folds are not aligned activity labels. Participant 109 has only 16 windows in the independent-window experiment, so its result is especially uncertain.
 
+## Feature-validity sensitivity analysis
 
-\## 2. Dataset
+A controlled comparison used the same 5,649 primary windows and order for both feature sets. The original 114-feature recreation reproduced the existing final cluster labels. The alternative excludes all 12 orientation channels and all ±6g accelerometer channels; it retains 30 channels (temperature, ±16g acceleration, gyroscope and magnetometer), computes their mean and sample standard deviation (60 features), then adds the ±16g three-axis acceleration-magnitude mean and sample standard deviation at each of hand, chest and ankle (6 features; **66 total**).
 
+Both sets use StandardScaler, five-component PCA and K-Means (`K=4`, `random_state=42`, `n_init=10`). Silhouette uses the same sampled 2,000 row indices, Euclidean distance and random seed 42 for both sets.
 
+| Feature set | Features | PCA variance retained | Internal silhouette in 5D PCA |
+|---|---:|---:|---:|
+| Original | 114 | 53.58% | 0.391887 (≈0.3919) |
+| Alternative | 66 | 56.51% | 0.398966 (≈0.3990) |
 
-\- Dataset: PAMAP2 Physical Activity Monitoring
+Cluster IDs were aligned by maximizing cosine similarity of activity-composition profiles after fitting; labels were not model inputs. The mapping was 0→0, 1→1, 2→2, 3→3, with similarities from 0.999019 to 0.999990. After alignment, 96.03% of windows retain the same assignment. Cluster sizes were 269/2,649/2,369/362 for the original and 270/2,674/2,347/358 for the alternative. The high-intensity, mixed/household, dynamic and resting profiles remain recognizable; the largest composition change is a 3.64 percentage-point increase in transient activity within the resting cluster.
 
-\- Participants: 9
+The higher silhouette is not by itself evidence of a more valid model. The 66-feature set avoids channels flagged by PAMAP2 documentation, while the 114-feature result remains the current primary output for traceability. Report both as a sensitivity result; do not replace the existing `final_` CSVs based on this experiment alone.
 
-\- Sampling frequency: 100 Hz
+The reproducible script and all audit outputs are in `sensitivity_audit/`:
 
-\- Sensor locations: Hand, Chest and Ankle
+- `run_sensitivity_audit.py` — rebuilds both experiments and comparisons from local Protocol files.
+- `README.md` — full sensitivity method and results.
+- `experiment_summary.csv` — feature counts, PCA variance and silhouette scores.
+- `cluster_size_comparison.csv` — composition-based cluster mapping, similarity and counts.
+- `activity_composition_comparison.csv` — per-activity percentages and percentage-point changes.
+- `alternative_66_feature_definitions.csv` — alternative feature names and definitions.
+- `window_cluster_assignments.csv` — original and alternative cluster assignments for each audit window.
 
-\- Sensor channels: 51
+## Historical experiments and dashboard outputs
 
+Earlier experiments in the notebook compared other clustering approaches and feature representations. Their figures and outputs are historical; they are not the final enhanced PCA/K-Means results above.
 
+Use these files for the primary historical dashboard analysis:
 
-\## 3. Preprocessing and Feature Extraction
+- `outputs/final_clustered_windows.csv`
+- `outputs/final_cluster_sizes.csv`
+- `outputs/final_activity_composition.csv`
 
+The CSVs contain saved analysis results, not a fitted real-time clustering pipeline. The final clustered-windows file contains `subject`, `activityID` and `cluster`, but not the 114 model features or a reusable scaler/PCA/K-Means artifact.
 
+## Limitations and conclusion
 
-1\. Loaded the Protocol data for all participants.
+Silhouette scores describe internal cluster separation only. LOPO purity is descriptive and does not establish activity-class prediction. Cluster IDs are arbitrary and must not be presented as activity labels. PAMAP2 is not elderly-specific, and the analysis does not establish medical diagnosis or clinical usefulness.
 
-2\. Inspected missing values and sensor data.
-
-3\. Divided sensor readings into consecutive 5-second windows.
-
-4\. Extracted the mean and standard deviation for each of the 51 sensor channels.
-
-5\. Generated 102 statistical features per window.
-
-6\. Applied StandardScaler to standardise the features.
-
-
-
-Two experiments were conducted:
-
-
-
-\- Original experiment: Windows were created within continuous activity segments.
-
-\- Independent-window experiment: Fixed-length windows were created independently of activity transitions.
-
-
-
-The independent-window experiment was used to validate the stability of the clustering results.
-
-
-
-\## 4. Clustering Methodology
-
-
-
-Algorithms evaluated:
-
-
-
-\- K-Means
-
-\- Agglomerative Clustering
-
-\- Gaussian Mixture Model
-
-
-
-K-Means was selected for the final exploratory analysis.
-
-
-
-The number of clusters was investigated using the Elbow Method and Silhouette Score.
-
-
-
-K=4 was retained for its interpretability, although K=2 achieved the highest silhouette score.
-
-
-
-\## 5. Independent Experiment Results
-
-
-
-| Metric | Result |
-
-|---|---:|
-
-| Windows | 5,741 |
-
-| Features | 102 |
-
-| Selected clusters | 4 |
-
-| K=2 silhouette | 0.1778 |
-
-| K=4 silhouette | 0.1734 |
-
-| PCA explained variance | 34.64% |
-
-
-
-\### Cluster interpretations
-
-
-
-\- Cluster 0: Resting profile, predominantly lying.
-
-\- Cluster 1: Dynamic daily activities such as walking, Nordic walking and stair climbing.
-
-\- Cluster 2: High-intensity activities, predominantly running and rope jumping.
-
-\- Cluster 3: Stationary and mixed activities such as sitting, standing and ironing.
-
-
-
-Activity labels were used only for post-clustering interpretation, not as K-Means input features.
-
-
-
-\## 6. Output Files
-
-
-
-The `outputs/` directory contains:
-
-
-
-\- `clustered\_activity\_windows.csv`
-
-\- `cluster\_summary.csv`
-
-\- `participant\_cluster\_distribution.csv`
-
-\- `independent\_clustered\_windows.csv`
-
-\- `independent\_cluster\_summary.csv`
-
-\- `independent\_participant\_distribution.csv`
-
-\- `independent\_clusters\_pca.png`
-
-\- `independent\_activity\_composition\_heatmap.png`
-
-\- `independent\_participant\_distribution.png`
-
-\- `activity\_composition\_heatmap.png`
-
-
-
-\## 7. Dashboard Integration
-
-
-
-The independent experiment outputs are recommended as the primary dashboard data.
-
-
-
-Suggested dashboard components:
-
-
-
-1\. Total number of activity windows.
-
-2\. Number of windows per cluster.
-
-3\. Activity composition across clusters.
-
-4\. PCA scatter plot of clusters.
-
-5\. Cluster distribution across participants.
-
-
-
-\## 8. Limitations
-
-
-
-\- Silhouette scores indicate modest cluster separation.
-
-\- PCA represents only 34.64% of the total variance in two dimensions.
-
-\- Participant 109 has substantially fewer recordings than the other participants.
-
-\- Cluster IDs are arbitrary identifiers, not activity labels.
-
-\- The participant distribution is descriptive and does not establish generalisation to unseen participants.
-
-\- Fixed windows may contain multiple activities; the majority activity label is retained only for interpretation.
-
-
-## Final Model and Validation
-
-### Best Clustering Configuration
-
-The final clustering model uses K-Means with four clusters after applying PCA to the enhanced sensor feature set.
-
-| Parameter | Value |
-|---|---|
-| Dataset | PAMAP2 |
-| Participants | Subject 101–109 |
-| Original sensor features | 102 |
-| Engineered magnitude features | 12 |
-| Total features | 114 |
-| PCA components | 5 |
-| Variance retained | 53.58% |
-| Clustering algorithm | K-Means |
-| Number of clusters | 4 |
-| Silhouette score | 0.3919 |
-
-### Independent-Window Validation
-
-The clustering approach was evaluated using fixed-length windows that did not use activity transitions as window boundaries.
-
-- Independent-window silhouette score: **0.3912**
-- The result is close to the original best score of 0.3919.
-- This indicates consistency across the two windowing approaches.
-
-### Leave-One-Participant-Out Validation
-
-A Leave-One-Participant-Out (LOPO) experiment was conducted using all nine participants.
-
-For each round:
-1. Eight participants were used to fit the scaler, PCA transformation, and K-Means model.
-2. The remaining participant was held out.
-3. The fitted transformations and clustering model were used to assign clusters to the held-out participant.
-
-Average cluster purity across the held-out participants: **60.94%**.
-
-### Cluster Interpretation
-
-The four activity profiles were interpreted using their dominant activity composition:
-
-- High-intensity activities: Running and rope jumping.
-- Stationary and household activities: Sitting, standing, ironing, and other activities.
-- Dynamic daily activities: Walking, Nordic walking, stair climbing, and vacuum cleaning.
-- Resting activities: Predominantly lying.
-
-Cluster numbers are arbitrary and may differ between independently fitted models.
-
-### Limitations
-
-- The silhouette score is calculated in the five-dimensional PCA space.
-- PCA retains 53.58% of the original feature variance.
-- Cluster purity is a descriptive measure, not classification accuracy.
-- Subject 109 has only 16 independent windows, so its validation results are less reliable.
-- Activity labels were used for post-clustering interpretation, not for training the clustering model.
-
-
-
-\## 9. Conclusion
-
-
-
-The K-Means model identified four exploratory activity profiles from wearable sensor features. The independent-window experiment produced similar silhouette scores to the original experiment, supporting the stability of the observed clustering structure under the two windowing approaches.
-
+The final experiment identifies four exploratory activity profiles from sensor-derived windows. The independent-window experiment produces a similar internal silhouette under a different window construction procedure; it does not demonstrate predictive generalization.

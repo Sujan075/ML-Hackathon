@@ -1,0 +1,67 @@
+feature,definition
+hand_1_mean,hand_1 mean over 500-row activity-segment window
+hand_1_std,hand_1 std over 500-row activity-segment window
+hand_2_mean,hand_2 mean over 500-row activity-segment window
+hand_2_std,hand_2 std over 500-row activity-segment window
+hand_3_mean,hand_3 mean over 500-row activity-segment window
+hand_3_std,hand_3 std over 500-row activity-segment window
+hand_4_mean,hand_4 mean over 500-row activity-segment window
+hand_4_std,hand_4 std over 500-row activity-segment window
+hand_8_mean,hand_8 mean over 500-row activity-segment window
+hand_8_std,hand_8 std over 500-row activity-segment window
+hand_9_mean,hand_9 mean over 500-row activity-segment window
+hand_9_std,hand_9 std over 500-row activity-segment window
+hand_10_mean,hand_10 mean over 500-row activity-segment window
+hand_10_std,hand_10 std over 500-row activity-segment window
+hand_11_mean,hand_11 mean over 500-row activity-segment window
+hand_11_std,hand_11 std over 500-row activity-segment window
+hand_12_mean,hand_12 mean over 500-row activity-segment window
+hand_12_std,hand_12 std over 500-row activity-segment window
+hand_13_mean,hand_13 mean over 500-row activity-segment window
+hand_13_std,hand_13 std over 500-row activity-segment window
+chest_1_mean,chest_1 mean over 500-row activity-segment window
+chest_1_std,chest_1 std over 500-row activity-segment window
+chest_2_mean,chest_2 mean over 500-row activity-segment window
+chest_2_std,chest_2 std over 500-row activity-segment window
+chest_3_mean,chest_3 mean over 500-row activity-segment window
+chest_3_std,chest_3 std over 500-row activity-segment window
+chest_4_mean,chest_4 mean over 500-row activity-segment window
+chest_4_std,chest_4 std over 500-row activity-segment window
+chest_8_mean,chest_8 mean over 500-row activity-segment window
+chest_8_std,chest_8 std over 500-row activity-segment window
+chest_9_mean,chest_9 mean over 500-row activity-segment window
+chest_9_std,chest_9 std over 500-row activity-segment window
+chest_10_mean,chest_10 mean over 500-row activity-segment window
+chest_10_std,chest_10 std over 500-row activity-segment window
+chest_11_mean,chest_11 mean over 500-row activity-segment window
+chest_11_std,chest_11 std over 500-row activity-segment window
+chest_12_mean,chest_12 mean over 500-row activity-segment window
+chest_12_std,chest_12 std over 500-row activity-segment window
+chest_13_mean,chest_13 mean over 500-row activity-segment window
+chest_13_std,chest_13 std over 500-row activity-segment window
+ankle_1_mean,ankle_1 mean over 500-row activity-segment window
+ankle_1_std,ankle_1 std over 500-row activity-segment window
+ankle_2_mean,ankle_2 mean over 500-row activity-segment window
+ankle_2_std,ankle_2 std over 500-row activity-segment window
+ankle_3_mean,ankle_3 mean over 500-row activity-segment window
+ankle_3_std,ankle_3 std over 500-row activity-segment window
+ankle_4_mean,ankle_4 mean over 500-row activity-segment window
+ankle_4_std,ankle_4 std over 500-row activity-segment window
+ankle_8_mean,ankle_8 mean over 500-row activity-segment window
+ankle_8_std,ankle_8 std over 500-row activity-segment window
+ankle_9_mean,ankle_9 mean over 500-row activity-segment window
+ankle_9_std,ankle_9 std over 500-row activity-segment window
+ankle_10_mean,ankle_10 mean over 500-row activity-segment window
+ankle_10_std,ankle_10 std over 500-row activity-segment window
+ankle_11_mean,ankle_11 mean over 500-row activity-segment window
+ankle_11_std,ankle_11 std over 500-row activity-segment window
+ankle_12_mean,ankle_12 mean over 500-row activity-segment window
+ankle_12_std,ankle_12 std over 500-row activity-segment window
+ankle_13_mean,ankle_13 mean over 500-row activity-segment window
+ankle_13_std,ankle_13 std over 500-row activity-segment window
+hand_16g_mag_mean,hand_16g acceleration magnitude mean
+hand_16g_mag_std,hand_16g acceleration magnitude std
+chest_16g_mag_mean,chest_16g acceleration magnitude mean
+chest_16g_mag_std,chest_16g acceleration magnitude std
+ankle_16g_mag_mean,ankle_16g acceleration magnitude mean
+ankle_16g_mag_std,ankle_16g acceleration magnitude std
