@@ -1,0 +1,73 @@
+{
+    "source": "PAMAP2 Protocol dataset",
+    "actual_activity_id": 1,
+    "actual_activity_name": "Lying",
+    "predicted_activity_id": 1,
+    "predicted_activity_name": "Lying",
+    "window_size": 256,
+    "number_of_sensor_channels": 18,
+    "number_of_features": 108,
+    "class_scores": [
+        {
+            "activity_id": 1,
+            "activity_name": "Lying",
+            "score": 0.3462
+        },
+        {
+            "activity_id": 7,
+            "activity_name": "Nordic Walking",
+            "score": 0.1183
+        },
+        {
+            "activity_id": 17,
+            "activity_name": "Ironing",
+            "score": 0.1154
+        },
+        {
+            "activity_id": 2,
+            "activity_name": "Sitting",
+            "score": 0.0852
+        },
+        {
+            "activity_id": 3,
+            "activity_name": "Standing",
+            "score": 0.0781
+        },
+        {
+            "activity_id": 13,
+            "activity_name": "Descending Stairs",
+            "score": 0.0593
+        },
+        {
+            "activity_id": 24,
+            "activity_name": "Rope Jumping",
+            "score": 0.0577
+        },
+        {
+            "activity_id": 4,
+            "activity_name": "Walking",
+            "score": 0.0468
+        },
+        {
+            "activity_id": 12,
+            "activity_name": "Ascending Stairs",
+            "score": 0.0389
+        },
+        {
+            "activity_id": 6,
+            "activity_name": "Cycling",
+            "score": 0.0247
+        },
+        {
+            "activity_id": 5,
+            "activity_name": "Running",
+            "score": 0.0182
+        },
+        {
+            "activity_id": 16,
+            "activity_name": "Vacuum Cleaning",
+            "score": 0.0111
+        }
+    ],
+    "test_type": "Functional smoke test using a real sensor window"
+}

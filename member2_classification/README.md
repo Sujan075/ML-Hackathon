@@ -1,86 +1,131 @@
-# Member 2 - Activity Classification
+# SeniorCare — Member 2: Activity Classification
 
-## Project
-SeniorCare - Elderly Care and Activity Monitoring
-using Machine Learning.
+## Overview
+This module classifies physical activities using PAMAP2 sensor
+readings and a trained Random Forest classifier.
 
-## Objective
-Classify physical activities using wearable sensor
-measurements from the PAMAP2 dataset.
-
-## Dataset
-PAMAP2 Physical Activity Monitoring Dataset.
-
-Source:
-https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring
-
-## Preprocessing
-- Loaded Protocol recordings from nine participants.
-- Removed transient activity ID 0.
-- Excluded invalid orientation features.
-- Excluded heart rate from the initial classifier.
-- Selected 18 accelerometer and gyroscope channels.
-- Extracted overlapping time windows.
-- Generated 108 statistical features per window.
-
-## Window Configuration
+## Model specifications
+- Model: Random Forest Classifier
+- Input: 256 consecutive sensor readings
+- Sensor channels: 18
 - Sampling frequency: 100 Hz
-- Window size: 256 readings
 - Window duration: 2.56 seconds
-- Step size: 128 readings
-- Overlap: 50%
+- Extracted features: 108
+- Activity classes: 12
 
-## Algorithms
-1. Decision Tree
-2. Random Forest
-3. Linear SVM
+## Project files
+- models/seniorcare_activity_classifier.joblib
+- preprocessing.py
+- prediction.py
+- requirements.txt
+- test_member2.py
+- test_examples/real_sensor_window.csv
+- test_examples/real_sensor_test_metadata.json
+- reports/
+- activity_classification.ipynb
 
-## Selected Model
-Original Random Forest Classifier.
+## Tested environment
+- Python 3.12.5
+- NumPy 2.3.5
+- Pandas 2.3.3
+- Scikit-learn 1.9.1
+- Joblib 1.6.0
+- Matplotlib 3.10.0
 
-Parameters:
-- n_estimators = 100
-- class_weight = balanced_subsample
-- min_samples_leaf = 2
-- max_features = sqrt
-- random_state = 42
+Install dependencies from the repository root:
 
-## Model Evaluation
-Five-fold participant-grouped cross-validation.
+    python -m pip install -r member2_classification/requirements.txt
 
-- Accuracy: 83.16%
-- Macro Precision: 83.57%
-- Macro Recall: 74.67%
-- Macro F1: 76.40%
-- Weighted F1: 82.97%
+Use a compatible scikit-learn version when loading the saved model.
 
-## Hyperparameter Tuning
-RandomizedSearchCV and nested GroupKFold
-were used for hyperparameter tuning.
+## Feature extraction
+Each of the 18 sensor channels has six statistical features:
+1. Mean
+2. Standard deviation
+3. Minimum
+4. Maximum
+5. Median
+6. Root Mean Square (RMS)
 
-The tuned model did not outperform the original
-Random Forest in overall accuracy or Macro F1.
+Total: 18 × 6 = 108 features.
 
-## Prediction System
-The prediction function accepts 256 consecutive
-sensor readings from 18 sensor channels.
+The feature order and sensor channel order are stored in the
+model package.
 
-It extracts 108 statistical features and predicts
-one of 12 physical activity categories.
+## Prediction usage
 
-## Model Artifact
-models/seniorcare_activity_classifier.joblib
+Run from the repository root:
 
-## Reports
+    import pandas as pd
+
+    from member2_classification.prediction import predict_activity
+
+    window = pd.read_csv(
+        "member2_classification/test_examples/real_sensor_window.csv"
+    )
+
+    result = predict_activity(window)
+    print(result)
+
+The input must contain 256 readings and all 18 required sensor
+channels. NumPy inputs must follow the exact training channel order.
+
+## Prediction response
+The prediction function returns:
+- activity_id
+- activity_name
+- class_scores
+
+The class scores represent Random Forest vote fractions.
+They are not calibrated probabilities.
+
+## Evaluation reports
 The reports directory contains:
-- Baseline classification report
-- Model comparison
-- Nested CV results
-- Nested CV classification report
-- Baseline confusion matrix
-- Nested CV confusion matrix
+- baseline_classification_report.csv
+- baseline_confusion_matrix.png
+- normalized_confusion_matrix.png
+- classwise_metrics.csv
+- actual_vs_predicted_activities.csv
+- confusion_matrix.csv
+- algorithm_comparison.csv
+- model_comparison.csv
+- nested_cv_classification_report.csv
+- nested_cv_confusion_matrix.png
+- nested_cv_results.csv
 
-## Limitations
-PAMAP2 is not an elderly-specific dataset.
-The model is a research prototype and has not
-been clinically validated for elderly monitoring.
+These cover classification metrics, confusion matrices,
+class-wise performance, algorithm comparison and baseline
+versus tuned model evaluation.
+
+## Automated testing
+
+Run from the repository root:
+
+    python -m unittest member2_classification.test_member2 -v
+
+The automated tests validate real sensor input, feature extraction,
+predictions, NumPy input, missing columns, incorrect window sizes
+and invalid sensor values.
+
+## FastAPI integration
+
+Import the shared prediction function:
+
+    from member2_classification.prediction import predict_activity
+
+Pass the incoming 256 × 18 sensor window:
+
+    result = predict_activity(sensor_window)
+
+The returned dictionary can be sent directly as the API response.
+
+Run the backend using an environment compatible with the saved
+model's scikit-learn version.
+
+Member 4 should use this shared prediction function rather than
+duplicating the model or preprocessing logic.
+
+## Dataset attribution
+This work uses the PAMAP2 Physical Activity Monitoring dataset.
+Retain its original attribution and usage terms when redistributing
+derived data.

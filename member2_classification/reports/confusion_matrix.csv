@@ -1,0 +1,13 @@
+Actual Activity,Lying,Sitting,Standing,Walking,Running,Cycling,Nordic Walking,Ascending Stairs,Descending Stairs,Vacuum Cleaning,Ironing,Rope Jumping
+Lying,1340,2,26,0,0,0,0,1,0,16,17,0
+Sitting,9,931,250,0,0,15,0,0,2,22,71,0
+Standing,50,214,715,0,1,0,0,1,1,6,48,0
+Walking,0,2,14,119,0,0,1,13,9,4,8,0
+Running,0,2,12,0,83,0,2,1,0,1,13,0
+Cycling,0,8,0,0,0,359,0,2,1,64,20,0
+Nordic Walking,0,8,6,5,0,0,166,1,8,2,15,0
+Ascending Stairs,0,6,31,3,0,0,1,718,4,15,15,0
+Descending Stairs,0,7,30,1,0,1,0,23,582,12,26,0
+Vacuum Cleaning,0,4,15,0,0,5,1,17,4,837,59,0
+Ironing,0,29,28,0,0,6,0,0,0,51,1183,1
+Rope Jumping,0,2,4,0,35,0,0,9,0,1,5,2
