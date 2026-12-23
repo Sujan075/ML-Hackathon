@@ -203,6 +203,64 @@ Suggested dashboard components:
 \- Fixed windows may contain multiple activities; the majority activity label is retained only for interpretation.
 
 
+## Final Model and Validation
+
+### Best Clustering Configuration
+
+The final clustering model uses K-Means with four clusters after applying PCA to the enhanced sensor feature set.
+
+| Parameter | Value |
+|---|---|
+| Dataset | PAMAP2 |
+| Participants | Subject 101–109 |
+| Original sensor features | 102 |
+| Engineered magnitude features | 12 |
+| Total features | 114 |
+| PCA components | 5 |
+| Variance retained | 53.58% |
+| Clustering algorithm | K-Means |
+| Number of clusters | 4 |
+| Silhouette score | 0.3919 |
+
+### Independent-Window Validation
+
+The clustering approach was evaluated using fixed-length windows that did not use activity transitions as window boundaries.
+
+- Independent-window silhouette score: **0.3912**
+- The result is close to the original best score of 0.3919.
+- This indicates consistency across the two windowing approaches.
+
+### Leave-One-Participant-Out Validation
+
+A Leave-One-Participant-Out (LOPO) experiment was conducted using all nine participants.
+
+For each round:
+1. Eight participants were used to fit the scaler, PCA transformation, and K-Means model.
+2. The remaining participant was held out.
+3. The fitted transformations and clustering model were used to assign clusters to the held-out participant.
+
+Average cluster purity across the held-out participants: **60.94%**.
+
+### Cluster Interpretation
+
+The four activity profiles were interpreted using their dominant activity composition:
+
+- High-intensity activities: Running and rope jumping.
+- Stationary and household activities: Sitting, standing, ironing, and other activities.
+- Dynamic daily activities: Walking, Nordic walking, stair climbing, and vacuum cleaning.
+- Resting activities: Predominantly lying.
+
+Cluster numbers are arbitrary and may differ between independently fitted models.
+
+### Limitations
+
+- The silhouette score is calculated in the five-dimensional PCA space.
+- PCA retains 53.58% of the original feature variance.
+- Cluster purity is a descriptive measure, not classification accuracy.
+- Subject 109 has only 16 independent windows, so its validation results are less reliable.
+- Activity labels were used for post-clustering interpretation, not for training the clustering model.
+
+
 
 \## 9. Conclusion
 
